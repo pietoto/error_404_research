@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title> Кинотеатр 1895 </title>
+    <link rel="stylesheet" href="cinema_style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/heatmap.js/2.0.0/heatmap.min.js"></script>
+</head>
+<body>
+
+    <div id="calibration-overlay">
+        <div id="calibration-box">
+            <h2 id="calib-title">Настройка системы айтрекинга</h2>
+            <p id="calib-instr">Пожалуйста, следите за курсором и нажимайте на точки (по 1 клику на каждую).</p>
+
+            <div id="pt1" class="calib-point" style="top: 10%; left: 10%"></div>
+            <div id="pt2" class="calib-point" style="top: 10%; left: 90%"></div>
+            <div id="pt3" class="calib-point" style="top: 90%; left: 10%"></div>
+            <div id="pt4" class="calib-point" style="top: 90%; left: 90%"></div>
+            <div id="pt5" class="calib-point" style="top: 50%; left: 50%"></div>
+            <button id="start-emo-calib" class="btn hidden" onclick="startEmotionCalib()">Перейти к настройкам эмоций</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>КИНОТЕАТР 1985</h1>
+        </header>
+
+        <div id="main-page" class="container">
+            <h2 class="section-title">Сегодня в прокате</h2>
+
+
+            <div class="grid">
+                <div class="card" onclick="openMovie('Назад в будущее', 'formal')">
+                    <img src="images/back_to_future.jpg" alt="Назад в будущее">
+                    <div class="card-content">
+                        <h3>Назад в будущее</h3>
+                        <button class="btn">Купить билет</button>
+                    </div>
+                </div>
+            
+
+            
+                <div class="card" onclick="openMovie('Титаник', 'creative')">
+                    <img src="images/titanic.jpg" alt="Титаник">
+                    <div class="card-content">
+                        <h3>Титаник</h3>
+                        <button class="btn">Купить билет</button>
+                    </div>
+                </div>
+            
+
+            
+                <div class="card" onclick="openMovie('Люди в чёрном', 'creative')">
+                    <img src="images/MIB.jpg" alt="Люди в чёрном">
+                    <div class="card-content">
+                        <h3>Люди в чёрном</h3>
+                        <button class="btn">Купить билет</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <h2 class="section-title">Кинобар</h2>
+            <div class="grid">
+
+                <div class="card food-card">
+                    <img src="images/salt_popcorn.jpg" alt="Солёный попкорн">
+                    <div class="card-content">
+                        <h3>Солёный попкорн</h3>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <img src="images/caramel_popcorn.jpg" alt="Карамельный попкорн">
+                    <div class="card-content">
+                        <h3>Карамельный попкорн</h3>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <img src="images/sugar_popcorn.jpg" alt="Сладкий попкорн">
+                    <div class="card-content">
+                        <h3>Сладкий попкорн</h3>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <img src="images/coca_cola.jpg" alt="Coca-cola">
+                    <div class="card-content">
+                        <h3>Coca-cola</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="movie-detail-page" class="container hidden">
+            <div class="movie-info-box">
+                <h2 id="selected-movie-title"></h2>
+                <p id="selected-movie-desc"></p>
+                <div class="ticket-counter">
+                    <button class="btn-mini" onclick="changeTickets(-1)">-</button>
+                    <span id="ticket-count">1</span>
+                    <button class="btn-mini" onclick="changeTickets(1)">+</button>
+                </div>
+                <p>Итого: <span id="total-price"></span> руб.</p>
+                <button class="btn" id="pay-button">Оплатить онлайн</button>
+                <button class="btn" id="cancel-button" onclick="showPage('main')">Отмена</button>
+            </div>
+        </div>
+
+
+        <div id="formal-page" class="error-container hidden">
+            <div class="error-box formal">
+                <h1>404</h1>
+                <p>Ошибка доступа к серверу. Транзакция была отклонена.</p>
+                <button class="btn" style="width: auto; background: #333;" onclick="showPage('main')">Вернуться</button>
+            </div>
+        </div>
+
+        <div id="creative-page" class="error-container hidden">
+            <div class="full-screen-bg" style="background-image: url(images/err_creative_404.png);"></div>
+
+            <div class="error-content-overlay">
+                <button class="btn green-btn" onclick="showPage('main')">Отмотать плёнку</button>
+            </div>
+        </div>
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/webgazer@2.1.0/dist/webgazer.js"></script>
+    <script src="cinema_script.js"></script>
+</body>
+</html>

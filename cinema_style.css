@@ -1,0 +1,307 @@
+/* калибровочный оверлей */
+#calibration-overlay
+{
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#calibration-box
+{
+    text-align: center;
+    max-width: 600px;
+    padding: 20px;
+}
+
+/* красные точки для кликов */
+.calib-point
+{
+    position: absolute;
+    width: 25px; height: 25px;
+    background-color: #e74c3c;
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+    transition: all 0.3s ease;
+}
+
+.calib-point:hover
+{
+    transform: scale(1.3);
+    background-color: #f1c40f;
+}
+
+/* кнопка перехода к калибровке эмоций */
+#start-emo-calib
+{
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: #2ecc71;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* общий стиль для всего докумнета (body) */
+body
+{
+    margin: 0;
+    padding: 0;
+    color: #f0e6d2;
+    font-family: 'Georgia', serif;
+    background-color: #000;
+}
+
+/* стиль сокрытых элементов */
+.hidden
+{
+    display: none !important;
+}
+
+/* верхняя полоска с названием */
+header 
+{
+    text-align: center;
+    padding: 50px 20px;
+    background: rgba(0, 0, 0, 0.75);
+    border-bottom: 5px solid #CE3032;
+}
+
+/* главный заголовок под кинотеатр 1985*/
+h1
+{
+    color: #C94345;
+    font-size: 4.5rem;
+    margin: 0;
+
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    text-shadow: 3px 3px 0px #000;
+}
+
+
+
+/* контейнер под сетки */
+
+/* оснвной контейнер для страниц */
+.container
+{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* заголовки секций */
+.section-title
+{
+    color: #CE3032;
+    border-bottom: 2px solid #C94345;
+    padding-bottom: 10px;
+    margin: 50px 0 30px;
+    text-transform: uppercase;
+    text-align: center;
+
+}
+
+/* сетка карточек (для фильмов и меню) - под 3 колонки*/
+.grid
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* карточки */
+.card
+{
+    background: rgba(30, 30, 30, 0.9);
+    border: 1px solid #444;
+    border-radius: 8px;
+    overflow: hidden;
+
+    transition: 0.3s ease;
+}
+
+/* эффект при наведении */
+.card:hover
+{
+    border-color: #C94345;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(201, 67, 69, 0.2);
+}
+
+/* изображение внутри карточек */
+.card img
+{
+    width: 100%;
+    height: 350px;
+
+    object-fit: cover;
+
+    filter: sepia(0.3) contrast(1.1);
+}
+
+/* блок с текстом внутри карточки */
+.card-content
+{
+    padding: 20px;
+    text-align: center;
+}
+
+/* подзаголовки внутри карточек с названием фильмов и названием еды */
+.card-content h3, .card-content h4
+{
+    margin: 0 0 15px 0;
+    color: #fff;
+}
+
+/* доп стиль для карточек меню*/
+.food-card
+{
+    background: #1a1a1a;
+    padding: 15px;
+    text-align: center;
+}
+
+/* различные кнопки */
+.btn
+{
+    background-color: #CE3032;
+    color:white; 
+    border: none;
+    padding: 14px 25px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    width: 100%;
+    transition: 0.2s;
+}
+
+/* изменение цвета кнопки при наведении */
+.btn:hover
+{
+    background-color: #C94345;
+}
+
+/* малеьнкие серые кнопки */
+.btn-mini
+{
+    background: #444;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+/* зелёная кнопка в креативном окне */
+.btn.green-btn
+{
+    background-color: #000000;
+    color: white;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 30px;
+
+}
+
+/* затемнение кнопки при нажатии */
+.btn.green-btn:hover
+{
+    background-color: #00911f;
+}
+
+/* блок с информацией о фильме */
+.movie-info-box
+{
+    background: #222;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 500px;
+    margin: 50px auto;
+}
+
+/* контейнер для счётчика билетов */
+.ticket-counter
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* общие контейнеры для страниц ошибок */
+/* оболочка для любой ошибки */
+.error-container
+{
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+/* стиль под строгую ошибку */
+.error-box.formal
+{
+    background: #fff;
+    color: #000;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+/* заголовок 404 внутри формальной ошибки */
+.error-box.formal h1
+{
+    color: #000;
+    text-shadow: none;
+    font-size: 120px;
+}
+
+/* креативная ошибка */
+/* фоновый слой для креативной ошибки */
+.full-screen-bg
+{
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #000;
+    z-index: -1; /* убираем фон под текст и кнопочку */
+}
+
+/* кнопка поверх фона */
+.error-content-overlay
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+    font-family: 'Georgia', serif;
+}
